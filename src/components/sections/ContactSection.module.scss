@@ -1,0 +1,193 @@
+@use '../../styles/abstracts' as *;
+
+.contact {
+  padding-block: clamp(5rem, 9vw, 9.5rem);
+  border-top: 1px solid rgba(32, 38, 48, 0.72);
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(54, 220, 231, 0.08),
+    transparent 65%
+  );
+}
+
+.container {
+  @include container();
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+
+  @include up('lg') {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heading {
+  font-family: $font-display;
+  font-size: fluid(34, 60);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.sub {
+  max-width: 56ch;
+  font-size: fluid(15.5, 18);
+  line-height: 1.65;
+  color: var(--color-secondary);
+}
+
+.emailBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.5rem;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 46px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: $radius-sm;
+  background: rgba(16, 20, 27, 0.86);
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: var(--color-text);
+  transition:
+    border-color $duration-fast ease,
+    color $duration-fast ease,
+    transform $duration-base $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      border-color: var(--color-cyan);
+      color: var(--color-cyan);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+
+  @include up('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.channelCard {
+  @include cyber-panel();
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition:
+    border-color $duration-base ease,
+    transform $duration-base $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      border-color: var(--color-cyan);
+      transform: translateY(-3px);
+
+      .channelIcon {
+        color: var(--color-cyan);
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+}
+
+.channelLabel {
+  display: block;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.channelHandle {
+  font-family: $font-display;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.channelIcon {
+  color: var(--color-secondary);
+  transition: color $duration-fast ease, transform $duration-base $ease-expo-out;
+}
+
+// Functional Email Draft Composer (mailto-backed, zero fake server claims)
+.formCard {
+  @include cyber-panel();
+  @include corner-reticles(12px, var(--color-cyan));
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.formTitle {
+  font-family: $font-display;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: $radius-sm;
+  background: rgba(7, 9, 13, 0.85);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: border-color $duration-fast ease, box-shadow $duration-fast ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 0 3px rgba(54, 220, 231, 0.15);
+  }
+}
+
+.textarea {
+  min-height: 118px;
+  resize: vertical;
+}
+
+.srStatus {
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: var(--color-cyan);
+  min-height: 1.2em;
+}

@@ -1,0 +1,17 @@
+@use '../abstracts/variables' as v;
+
+:root {
+  --color-background: #{v.$color-background};
+  --color-surface: #{v.$color-surface};
+  --color-surface-elevated: #{v.$color-surface-elevated};
+  --color-surface-glass: #{v.$color-surface-glass};
+  --color-text: #{v.$color-text};
+  --color-secondary: #{v.$color-secondary};
+  --color-muted: #{v.$color-muted};
+  --color-cyan: #{v.$color-cyan};
+  --color-violet: #{v.$color-violet};
+  --color-magenta: #{v.$color-magenta};
+  --color-amber: #{v.$color-amber};
+  --color-border: #{v.$color-border};
+  --color-border-strong: #{v.$color-border-strong};
+}

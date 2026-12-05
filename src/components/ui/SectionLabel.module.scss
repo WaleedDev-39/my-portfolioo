@@ -1,0 +1,65 @@
+@use '../../styles/abstracts' as *;
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-pill;
+  background: rgba(16, 20, 27, 0.75);
+  transition:
+    border-color $duration-base $ease-expo-out,
+    background-color $duration-base $ease-expo-out,
+    transform $duration-base $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      border-color: rgba(54, 220, 231, 0.5);
+      background: rgba(21, 27, 37, 0.92);
+      transform: translateX(4px);
+
+      .dot {
+        box-shadow: 0 0 12px currentColor;
+        transform: scale(1.25);
+      }
+    }
+  }
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition:
+    transform $duration-base $ease-expo-out,
+    box-shadow $duration-base $ease-expo-out;
+
+  &[data-tone='cyan'] {
+    color: var(--color-cyan);
+    background-color: var(--color-cyan);
+  }
+  &[data-tone='violet'] {
+    color: var(--color-violet);
+    background-color: var(--color-violet);
+  }
+  &[data-tone='magenta'] {
+    color: var(--color-magenta);
+    background-color: var(--color-magenta);
+  }
+  &[data-tone='amber'] {
+    color: var(--color-amber);
+    background-color: var(--color-amber);
+  }
+}
+
+.label {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-secondary);
+}

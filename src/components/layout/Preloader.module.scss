@@ -1,0 +1,128 @@
+@use '../../styles/abstracts' as *;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-preloader;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  pointer-events: all;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 18vh;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(54, 220, 231, 0.08),
+      transparent
+    );
+    pointer-events: none;
+
+    @include motion-allowed {
+      animation: scanlineSweep 1.6s linear infinite;
+    }
+  }
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-cyan);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+
+  @include motion-allowed {
+    animation: pulseBeacon 1s ease-in-out infinite;
+  }
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 640px;
+}
+
+.identity {
+  font-family: $font-display;
+  font-size: fluid(26, 52);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.identityInner {
+  display: inline-block;
+}
+
+.subtitle {
+  font-family: $font-mono;
+  font-size: fluid(12, 14);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.bottomRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.metaBar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: var(--color-secondary);
+}
+
+.percent {
+  font-family: $font-accent;
+  font-size: fluid(28, 42);
+  font-weight: 600;
+  color: var(--color-cyan);
+  line-height: 1;
+}
+
+.track {
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet), var(--color-magenta));
+  transform-origin: left center;
+  transform: scaleX(0);
+}

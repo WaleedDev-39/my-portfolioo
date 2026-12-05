@@ -1,0 +1,111 @@
+@use '../abstracts' as *;
+
+:root {
+  color-scheme: dark;
+}
+
+::selection {
+  background-color: rgba(54, 220, 231, 0.25);
+  color: var(--color-text);
+}
+
+// Accessible Focus
+:where(a:any-link, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+// Skip link & visually hidden helper
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: $z-skip-link;
+  padding: 0.75rem 1.25rem;
+  border-radius: $radius-sm;
+  background: var(--color-cyan);
+  color: #07090d;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform $duration-fast ease;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+.container {
+  @include container();
+}
+
+.container-narrow {
+  @include container($container-narrow);
+}
+
+.section-shell {
+  position: relative;
+  padding-block: clamp(4.5rem, 8vw, 8.5rem);
+  border-top: 1px solid rgba(32, 38, 48, 0.72);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+// Subtle cyber noise + scanline ambient layer
+.ambient-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: $z-grid-overlay;
+  @include hairline-grid(64px, 0.032);
+  mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9) 10%, transparent 82%);
+}
+
+// Custom scrollbar (subtle dark cyber styling)
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: $radius-pill;
+
+  &:hover {
+    background: var(--color-cyan);
+  }
+}
+
+// Interactive kinetic hover text class used across headings & links
+.hover-kinetic-text {
+  display: inline-block;
+  transition:
+    color $duration-base $ease-expo-out,
+    letter-spacing $duration-base $ease-expo-out,
+    text-shadow $duration-base $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      color: var(--color-cyan);
+      text-shadow:
+        -1.5px 0 rgba(54, 220, 231, 0.45),
+        1.5px 0 rgba(240, 77, 168, 0.42);
+    }
+  }
+}

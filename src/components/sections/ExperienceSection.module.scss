@@ -1,0 +1,240 @@
+@use '../../styles/abstracts' as *;
+
+.experience {
+  padding-block: clamp(4.5rem, 8vw, 8.5rem);
+  border-top: 1px solid rgba(32, 38, 48, 0.72);
+  contain: layout style;
+}
+
+.container {
+  @include container();
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+
+  @include up('lg') {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+  }
+}
+
+.stickyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include up('lg') {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
+.heading {
+  font-family: $font-display;
+  font-size: fluid(30, 48);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.sub {
+  font-size: fluid(15, 16.5);
+  color: var(--color-secondary);
+}
+
+.formalCard {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  aspect-ratio: 1015 / 1280;
+  max-width: 390px;
+  @include corner-reticles(12px, var(--color-amber));
+
+  @include hover-capable {
+    &:hover {
+      .formalImg {
+        transform: scale(1.035);
+      }
+    }
+  }
+}
+
+.formalImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 650ms $ease-expo-out;
+}
+
+.formalOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(7, 9, 13, 0.9) 100%);
+  pointer-events: none;
+}
+
+.formalCaption {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: var(--color-text);
+}
+
+.timelineCol {
+  position: relative;
+  padding-left: 2rem;
+
+  @include up('md') {
+    padding-left: 2.75rem;
+  }
+}
+
+.railTrack {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 7px;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.railFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--color-cyan), var(--color-violet), var(--color-magenta));
+  transform-origin: top center;
+}
+
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.milestone {
+  position: relative;
+  @include cyber-panel();
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition:
+    border-color $duration-base ease,
+    transform $duration-base $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      transform: translateX(6px);
+      border-color: rgba(54, 220, 231, 0.52);
+
+      .nodeDot {
+        transform: scale(1.35);
+        box-shadow: 0 0 14px var(--color-cyan);
+      }
+    }
+  }
+}
+
+.nodeDot {
+  position: absolute;
+  left: -2.05rem;
+  top: 1.65rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--color-cyan);
+  background: var(--color-background);
+  transition: transform $duration-base $ease-expo-out, box-shadow $duration-base ease;
+
+  @include up('md') {
+    left: -2.8rem;
+  }
+
+  [data-tone='violet'] & {
+    border-color: var(--color-violet);
+  }
+  [data-tone='amber'] & {
+    border-color: var(--color-amber);
+  }
+  [data-tone='magenta'] & {
+    border-color: var(--color-magenta);
+  }
+}
+
+.mHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mCategory {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+
+  [data-tone='violet'] & {
+    color: var(--color-violet);
+  }
+  [data-tone='amber'] & {
+    color: var(--color-amber);
+  }
+  [data-tone='magenta'] & {
+    color: var(--color-magenta);
+  }
+}
+
+.mStatus {
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: $radius-pill;
+  color: var(--color-secondary);
+}
+
+.mTitle {
+  font-family: $font-display;
+  font-size: fluid(20, 24);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mMeta {
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.mDesc {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--color-secondary);
+}
+
+.mTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.35rem;
+}
+
+.mTag {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xs;
+  color: var(--color-secondary);
+  background: rgba(7, 9, 13, 0.72);
+}

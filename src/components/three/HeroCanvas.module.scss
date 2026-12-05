@@ -1,0 +1,19 @@
+@use '../../styles/abstracts' as *;
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: $z-canvas-bg;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 45%, rgba(54, 220, 231, 0.16), transparent 44%),
+    radial-gradient(circle at 66% 58%, rgba(139, 114, 255, 0.14), transparent 52%),
+    radial-gradient(circle at 22% 20%, rgba(240, 77, 168, 0.07), transparent 45%),
+    var(--color-background);
+}

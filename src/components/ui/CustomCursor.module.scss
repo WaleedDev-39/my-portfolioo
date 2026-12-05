@@ -1,0 +1,60 @@
+@use '../../styles/abstracts' as *;
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $z-cursor;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border: 1.5px solid rgba(54, 220, 231, 0.8);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  transition:
+    width $duration-fast $ease-expo-out,
+    height $duration-fast $ease-expo-out,
+    margin $duration-fast $ease-expo-out,
+    border-color $duration-fast ease,
+    background-color $duration-fast ease;
+
+  @include hover-capable {
+    display: flex;
+  }
+
+  &[data-visible='false'] {
+    opacity: 0;
+  }
+
+  &[data-state='magnetic'] {
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
+    border-color: var(--color-cyan);
+    background-color: rgba(54, 220, 231, 0.08);
+  }
+
+  &[data-state='view'] {
+    width: 68px;
+    height: 68px;
+    margin-left: -34px;
+    margin-top: -34px;
+    border-color: var(--color-violet);
+    background-color: rgba(139, 114, 255, 0.14);
+  }
+}
+
+.label {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}

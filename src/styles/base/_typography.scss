@@ -1,0 +1,77 @@
+@use '../abstracts' as *;
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  color: var(--color-text);
+}
+
+.t-hero {
+  font-family: $font-display;
+  font-size: fluid(42, 86);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.t-display {
+  font-family: $font-display;
+  font-size: fluid(32, 60);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.t-h2 {
+  font-family: $font-display;
+  font-size: fluid(26, 44);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.t-h3 {
+  font-family: $font-display;
+  font-size: fluid(20, 28);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.t-body-lg {
+  font-size: fluid(16, 19);
+  line-height: 1.65;
+  color: var(--color-secondary);
+}
+
+.t-body {
+  font-size: fluid(14.5, 16);
+  line-height: 1.65;
+  color: var(--color-secondary);
+}
+
+.t-mono {
+  font-family: $font-mono;
+  font-size: fluid(11.5, 13);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.t-eyebrow {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-cyan);
+}
+
+.t-accent {
+  font-family: $font-accent;
+  letter-spacing: 0.04em;
+}

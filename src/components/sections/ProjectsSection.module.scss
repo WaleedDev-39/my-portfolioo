@@ -1,0 +1,339 @@
+@use '../../styles/abstracts' as *;
+
+.projects {
+  padding-block: clamp(4.5rem, 8vw, 8.5rem);
+  border-top: 1px solid rgba(32, 38, 48, 0.72);
+  position: relative;
+}
+
+.container {
+  @include container();
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 780px;
+}
+
+.heading {
+  font-family: $font-display;
+  font-size: fluid(30, 54);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.sub {
+  font-size: fluid(15.5, 17.5);
+  color: var(--color-secondary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.showcase {
+  @include cyber-panel();
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  overflow: hidden;
+  transition:
+    border-color $duration-base ease,
+    transform $duration-base $ease-expo-out,
+    box-shadow $duration-base ease;
+
+  @include up('lg') {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+  }
+
+  @include hover-capable {
+    &:hover {
+      border-color: rgba(54, 220, 231, 0.5);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.52);
+
+      &[data-tone='violet'] {
+        border-color: rgba(139, 114, 255, 0.52);
+      }
+
+      &[data-tone='amber'] {
+        border-color: rgba(255, 180, 84, 0.52);
+      }
+
+      .blueprintBox {
+        transform: translateY(-4px);
+        border-color: rgba(54, 220, 231, 0.45);
+      }
+
+      .scanOverlay {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.metaTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.projectIndex {
+  font-family: $font-accent;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+
+  [data-tone='violet'] & {
+    color: var(--color-violet);
+  }
+
+  [data-tone='amber'] & {
+    color: var(--color-amber);
+  }
+}
+
+.domainBadge {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: $radius-pill;
+  color: var(--color-secondary);
+}
+
+.title {
+  font-family: $font-display;
+  font-size: fluid(26, 38);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  color: var(--color-cyan);
+
+  [data-tone='violet'] & {
+    color: var(--color-violet);
+  }
+
+  [data-tone='amber'] & {
+    color: var(--color-amber);
+  }
+}
+
+.overview {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--color-secondary);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-top: 0.5rem;
+
+  @include up('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detailBlock {
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-sm;
+  background: rgba(7, 9, 13, 0.58);
+}
+
+.detailLabel {
+  display: block;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.4rem;
+}
+
+.detailText {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-secondary);
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stackChip {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xs;
+  background: rgba(16, 20, 27, 0.8);
+  color: var(--color-text);
+  transition:
+    border-color $duration-fast ease,
+    color $duration-fast ease,
+    transform $duration-fast $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      border-color: var(--color-cyan);
+      color: var(--color-cyan);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.45rem;
+}
+
+// Right Interactive Architecture Blueprint Visual (verified repo schematics)
+.visualCol {
+  position: relative;
+}
+
+.blueprintBox {
+  position: relative;
+  border: 1px solid var(--color-border-strong);
+  border-radius: $radius-md;
+  background: linear-gradient(
+    145deg,
+    rgba(11, 15, 22, 0.96) 0%,
+    rgba(16, 22, 32, 0.9) 100%
+  );
+  padding: 1.35rem;
+  overflow: hidden;
+  @include corner-reticles(12px, var(--color-cyan));
+  transition:
+    transform $duration-base $ease-expo-out,
+    border-color $duration-base ease;
+}
+
+.scanOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(54, 220, 231, 0.06),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $duration-base ease;
+}
+
+.blueprintHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.blueprintBadge {
+  color: var(--color-cyan);
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-block: 1.05rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.featureBullet {
+  color: var(--color-cyan);
+  font-family: $font-mono;
+  flex-shrink: 0;
+}
+
+.codePreview {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-sm;
+  background: #07090d;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #a9e6ee;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.blueprintCaption {
+  margin-top: 0.75rem;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+// Desktop Cursor Floating Preview (Beat 34)
+.floatingPreview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $z-project-preview;
+  pointer-events: none;
+  display: none;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-cyan);
+  border-radius: $radius-pill;
+  background: rgba(7, 9, 13, 0.9);
+  backdrop-filter: blur(8px);
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--color-cyan);
+  transform: translate(18px, -18px);
+
+  @include hover-capable {
+    &[data-visible='true'] {
+      display: block;
+    }
+  }
+}

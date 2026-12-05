@@ -1,0 +1,46 @@
+@use '../styles/abstracts' as *;
+
+.wrapper {
+  min-height: calc(100dvh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 7rem 4rem;
+}
+
+.card {
+  @include cyber-panel();
+  @include corner-reticles(14px, var(--color-magenta));
+  max-width: 560px;
+  width: 100%;
+  margin-inline: 1.25rem;
+  padding: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.code {
+  font-family: $font-accent;
+  font-size: fluid(44, 72);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-magenta);
+}
+
+.title {
+  font-family: $font-display;
+  font-size: fluid(24, 34);
+  font-weight: 600;
+}
+
+.desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--color-secondary);
+}
+
+.actions {
+  padding-top: 0.5rem;
+}

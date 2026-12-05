@@ -1,0 +1,217 @@
+@use '../../styles/abstracts' as *;
+
+.tech {
+  padding-block: clamp(4.5rem, 8vw, 8.5rem);
+  border-top: 1px solid rgba(32, 38, 48, 0.72);
+  contain: layout style;
+}
+
+.container {
+  @include container();
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.topRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include up('lg') {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 680px;
+}
+
+.heading {
+  font-family: $font-display;
+  font-size: fluid(30, 52);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.sub {
+  font-size: fluid(15, 17);
+  color: var(--color-secondary);
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterBtn {
+  min-block-size: 38px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  background: rgba(16, 20, 27, 0.7);
+  transition:
+    color $duration-fast ease,
+    border-color $duration-fast ease,
+    background-color $duration-fast ease;
+
+  &[data-active='true'] {
+    color: #07090d;
+    background: var(--color-cyan);
+    border-color: var(--color-cyan);
+    font-weight: 600;
+  }
+
+  @include hover-capable {
+    &:not([data-active='true']):hover {
+      color: var(--color-text);
+      border-color: var(--color-cyan);
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @include up('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up('xl') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  @include cyber-panel();
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition:
+    border-color $duration-base ease,
+    transform $duration-base $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(54, 220, 231, 0.48);
+
+      &[data-tone='violet'] {
+        border-color: rgba(139, 114, 255, 0.52);
+      }
+      &[data-tone='magenta'] {
+        border-color: rgba(240, 77, 168, 0.52);
+      }
+      &[data-tone='amber'] {
+        border-color: rgba(255, 180, 84, 0.52);
+      }
+    }
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cardTitle {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cardIndex {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: var(--color-cyan);
+
+  [data-tone='violet'] & {
+    color: var(--color-violet);
+  }
+  [data-tone='magenta'] & {
+    color: var(--color-magenta);
+  }
+  [data-tone='amber'] & {
+    color: var(--color-amber);
+  }
+}
+
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  background: rgba(7, 9, 13, 0.52);
+  transition:
+    border-color $duration-fast ease,
+    background-color $duration-fast ease,
+    transform $duration-fast $ease-expo-out;
+
+  @include hover-capable {
+    &:hover {
+      border-color: rgba(54, 220, 231, 0.35);
+      background: rgba(54, 220, 231, 0.06);
+      transform: translateX(4px);
+
+      .itemDot {
+        background: var(--color-cyan);
+        box-shadow: 0 0 8px var(--color-cyan);
+      }
+    }
+  }
+}
+
+.itemLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.itemDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  transition: background-color $duration-fast ease, box-shadow $duration-fast ease;
+}
+
+.itemName {
+  font-family: $font-sans;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.itemNote {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}

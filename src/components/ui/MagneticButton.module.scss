@@ -1,0 +1,106 @@
+@use '../../styles/abstracts' as *;
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-block-size: 46px;
+  padding: 0.85rem 1.65rem;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition:
+    color $duration-base $ease-expo-out,
+    border-color $duration-base $ease-expo-out,
+    background-color $duration-base $ease-expo-out,
+    box-shadow $duration-base $ease-expo-out;
+  will-change: transform;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.16),
+      transparent
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  &[data-variant='primary'] {
+    background: var(--color-cyan);
+    color: #07090d;
+    border: 1px solid var(--color-cyan);
+    font-weight: 600;
+
+    @include hover-capable {
+      &:hover {
+        background: #5ce8f2;
+        box-shadow: 0 0 28px rgba(54, 220, 231, 0.32);
+      }
+    }
+  }
+
+  &[data-variant='secondary'] {
+    background: rgba(16, 20, 27, 0.86);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+
+    @include hover-capable {
+      &:hover {
+        border-color: var(--color-cyan);
+        color: var(--color-cyan);
+        background: rgba(54, 220, 231, 0.06);
+      }
+    }
+  }
+
+  &[data-variant='ghost'] {
+    background: transparent;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-border);
+
+    @include hover-capable {
+      &:hover {
+        color: var(--color-text);
+        border-color: var(--color-violet);
+        background: rgba(139, 114, 255, 0.08);
+      }
+    }
+  }
+
+  @include hover-capable {
+    &:hover::before {
+      @include motion-allowed {
+        animation: borderShimmer 700ms $ease-expo-out forwards;
+      }
+    }
+
+    &:hover .arrow {
+      transform: translate(3px, -2px);
+    }
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.arrow {
+  display: inline-flex;
+  transition: transform $duration-base $ease-expo-out;
+}

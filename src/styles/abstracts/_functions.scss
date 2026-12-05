@@ -1,0 +1,21 @@
+@use 'sass:math';
+
+// Convert px value (unitless or px) to rem assuming 16px root
+@function rem($px) {
+  @if math.is-unitless($px) {
+    @return math.div($px, 16) * 1rem;
+  }
+  @return math.div($px, 16px) * 1rem;
+}
+
+// Fluid clamp helper between min-vw (360px) and max-vw (1440px)
+@function fluid($min-px, $max-px, $min-vw: 360, $max-vw: 1440) {
+  $slope: math.div($max-px - $min-px, $max-vw - $min-vw);
+  $y-axis-intersection: -$min-vw * $slope + $min-px;
+  $min-rem: rem($min-px);
+  $max-rem: rem($max-px);
+  $intercept-rem: rem($y-axis-intersection);
+  $slope-vw: $slope * 100vw;
+
+  @return clamp(#{$min-rem}, #{$intercept-rem} + #{$slope-vw}, #{$max-rem});
+}
